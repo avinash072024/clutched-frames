@@ -1,0 +1,40 @@
+/* Testimonial Section Container */
+.testimonial-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 2rem;
+    padding: 2rem 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; // Hide scrollbar for Firefox
+
+    &::-webkit-scrollbar {
+        display: none; // Hide scrollbar for Chrome/Safari
+    }
+}
+
+.testimonial-card {
+    flex: 0 0 350px; // Fixed width for each card
+    scroll-snap-align: start;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid rgba(var(--bs-body-color-rgb), 0.1) !important;
+    background: rgba(var(--bs-body-bg-rgb), 0.6);
+    backdrop-filter: blur(10px); // Glassmorphism effect
+
+    &:hover {
+        transform: translateY(-10px);
+        border-color: var(--bs-primary) !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 576px) {
+        flex: 0 0 85vw; // Larger cards on mobile for better focus
+    }
+}
+
+.quote-icon {
+    font-size: 2.5rem;
+    opacity: 0.2;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+}

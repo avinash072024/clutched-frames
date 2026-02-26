@@ -1,0 +1,109 @@
+// /* Modern Gallery Hover Effects */
+// .gallery-card {
+//     position: relative;
+//     overflow: hidden;
+//     border-radius: 20px;
+//     height: 400px;
+//     cursor: pointer;
+
+//     img {
+//         width: 100%;
+//         height: 100%;
+//         object-fit: cover;
+//         transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+//     }
+
+//     .gallery-overlay {
+//         position: absolute;
+//         inset: 0;
+//         padding: 2rem;
+//         background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+//         display: flex;
+//         flex-direction: column;
+//         justify-content: flex-end;
+//         color: white;
+//         opacity: 0;
+//         transform: translateY(20px);
+//         transition: all 0.4s ease;
+//     }
+
+//     &:hover {
+//         img {
+//             transform: scale(1.1);
+//         }
+
+//         .gallery-overlay {
+//             opacity: 1;
+//             transform: translateY(0);
+//         }
+//     }
+// }
+
+
+.gallery-masonry {
+    .gallery-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        background-color: var(--bs-tertiary-bg);
+        height: 350px; // Default height
+        cursor: pointer;
+
+        &.tall {
+            height: 724px; // Spans two rows equivalent
+        }
+
+        &.wide {
+            height: 350px;
+        }
+
+        &.horizontal-strip {
+            height: 250px;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            padding: 2.5rem;
+            background: linear-gradient(to top,
+                    rgba(0, 0, 0, 0.8) 0%,
+                    rgba(0, 0, 0, 0.2) 50%,
+                    transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: white;
+            opacity: 0;
+            transition: all 0.5s ease;
+            transform: translateY(10px);
+        }
+
+        &:hover {
+            img {
+                transform: scale(1.1) rotate(1deg);
+            }
+
+            .gallery-overlay {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+
+    // Responsive adjustments
+    @media (max-width: 991px) {
+
+        .gallery-card.tall,
+        .gallery-card.wide,
+        .gallery-card.horizontal-strip {
+            height: 400px;
+        }
+    }
+}

@@ -1,0 +1,72 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
+:root {
+    --font-family: "Nunito Sans", sans-serif;
+}
+
+body {
+    font-family: var(--font-family) !important;
+}
+
+
+// photo album
+.masonry-grid {
+    /* Dynamic Columns based on screen width */
+    column-count: 3;
+    column-gap: 1.5rem;
+    width: 100%;
+
+    @media (max-width: 992px) {
+        column-count: 2;
+        /* Tablets */
+    }
+
+    @media (max-width: 576px) {
+        column-count: 1;
+        /* Mobile */
+    }
+}
+
+.masonry-item {
+    display: inline-block; // Essential for masonry
+    width: 100%;
+    margin-bottom: 1.5rem;
+    break-inside: avoid; // Prevents the card from splitting across columns
+
+    .portfolio-card {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--bs-tertiary-bg);
+        transition: transform 0.3s ease;
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto; // Ensures natural aspect ratio is kept
+            object-fit: cover;
+        }
+
+        &:hover {
+            transform: translateY(-5px);
+
+            .card-overlay {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+/* Glassmorphism Overlay */
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: white;
+}

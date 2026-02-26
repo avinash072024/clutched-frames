@@ -1,0 +1,28 @@
+<div class="error-page d-flex align-items-center justify-content-center" [attr.data-bs-theme]="themeService.theme()">
+    <div class="container text-center">
+        <div class="error-wrapper position-relative">
+            <div class="glitch-container">
+                <h1 class="error-code">404</h1>
+            </div>
+
+            <div class="content-box position-relative z-1">
+                <h2 class="display-4 fw-bold mb-3">Lost in the <span class="text-primary">Exposure</span></h2>
+                <p class="lead text-muted mx-auto mb-5" style="max-width: 500px;">
+                    The frame you're looking for was never captured, or it’s been moved to another gallery.
+                </p>
+
+                <div class="d-flex justify-content-center gap-3">
+                    <a routerLink="/" class="btn btn-primary btn-lg px-5 rounded-pill shadow-lg">
+                        <i class="bi bi-house-door me-2"></i>Back to Gallery
+                    </a>
+                    <a routerLink="/contact" class="btn btn-outline-secondary btn-lg px-5 rounded-pill">
+                        Report Issue
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+</div>

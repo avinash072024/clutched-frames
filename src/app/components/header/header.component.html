@@ -1,0 +1,98 @@
+<!-- <nav class="navbar navbar-expand-lg fixed-top modern-header" [class.navbar-scrolled]="isScrolled()"
+    [attr.data-bs-theme]="themeService.theme()">
+    <div class="container">
+        <a class="navbar-brand fw-bolder tracking-tight" routerLink="/">
+            {{appName1}} <span class="text-primary">{{appName2}}</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#galleryNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="galleryNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link px-3" routerLink="/home" routerLinkActive="active">Home</a></li>
+                <li class="nav-item"><a class="nav-link px-3" routerLink="/about" routerLinkActive="active">About</a></li>
+
+                <li class="nav-item dropdown hover-trigger">
+                    <a class="nav-link dropdown-toggle px-3" routerLinkActive="active" role="button">
+                        Works
+                    </a>
+                    <ul class="dropdown-menu border-0 shadow-xl slide-in-up">
+                        <li><a class="dropdown-item" routerLink="/works/portraits"><i class="bi bi-person me-2"></i> Portraits</a></li>
+                        <li><a class="dropdown-item" routerLink="/works/culture"><i class="bi bi-globe me-2"></i> Culture</a></li>
+                        <li><a class="dropdown-item" routerLink="/works/nature"><i class="bi bi-tree me-2"></i> Nature</a></li>
+                        <li><a class="dropdown-item" routerLink="/works/travel"><i class="bi bi-airplane me-2"></i> Travel</a></li>
+                        <li>
+                            <hr class="dropdown-divider opacity-50">
+                        </li>
+                        <li><a class="dropdown-item" routerLink="/works/commercial"><i class="bi bi-briefcase me-2"></i> Commercial</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item"><a class="nav-link px-3" routerLink="/contact" routerLinkActive="active">Contact</a></li>
+
+                <li class="nav-item ms-lg-3">
+                    <button class="btn-theme" (click)="themeService.toggleTheme()">
+                        @if (themeService.theme() === 'light') {
+                        <i class="bi bi-moon-stars"></i>
+                        } @else {
+                        <i class="bi bi-sun"></i>
+                        }
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav> -->
+
+
+<nav class="navbar navbar-expand-lg fixed-top modern-nav" [class.scrolled]="isScrolled()"
+    [attr.data-bs-theme]="themeService.theme()">
+    <div class="container">
+        <a class="navbar-brand fw-black tracking-tighter" routerLink="/home">
+            {{appName1}}<span class="text-primary"> {{appName2}}</span>
+        </a>
+
+        <button class="navbar-toggler d-lg-none" type="button" (click)="toggleMenu()" [class.open]="isMenuOpen()">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+
+        <div class="nav-container" [class.mobile-open]="isMenuOpen()">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" routerLink="/home" routerLinkActive="active" (click)="closeMenu()">Home</a></li>
+                <li class="nav-item"><a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeMenu()">About</a></li>
+
+                <li class="nav-item dropdown custom-dropdown" [class.mobile-expanded]="isSubmenuOpen()">
+                    <div class="d-flex align-items-center justify-content-between w-100">
+                        <a class="nav-link dropdown-toggle" href="javascript:void(0)"
+                            (click)="toggleSubmenu()">Works</a>
+                        <i class="bi bi-chevron-down d-lg-none ms-2" (click)="toggleSubmenu()"></i>
+                    </div>
+
+                    <ul class="dropdown-menu border-0 shadow-xl" [class.show]="isSubmenuOpen()">
+                        <li><a class="dropdown-item" routerLink="/works/portraits" routerLinkActive="active" (click)="closeMenu()">Portraits</a></li>
+                        <li><a class="dropdown-item" routerLink="/works/culture" routerLinkActive="active" (click)="closeMenu()">Culture</a></li>
+                        <li><a class="dropdown-item" routerLink="/works/nature" routerLinkActive="active" (click)="closeMenu()">Nature</a></li>
+                        <li><a class="dropdown-item" routerLink="/works/travel" routerLinkActive="active" (click)="closeMenu()">Travel</a></li>
+                        <li><a class="dropdown-item" routerLink="/works/commercial" routerLinkActive="active" (click)="closeMenu()">Commercial</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item"><a class="nav-link" routerLink="/contact" routerLinkActive="active" (click)="closeMenu()">Contact</a></li>
+
+                <li class="nav-item ms-lg-4 mt-4 mt-lg-0">
+                    <button class="theme-btn" (click)="themeService.toggleTheme()">
+                        <i class="bi" [class.bi-sun-fill]="themeService.theme() === 'dark'"
+                            [class.bi-moon-stars-fill]="themeService.theme() === 'light'"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="nav-backdrop" *ngIf="isMenuOpen()" (click)="closeMenu()"></div>

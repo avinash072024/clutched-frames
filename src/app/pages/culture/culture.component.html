@@ -1,0 +1,31 @@
+<div class="portrait-page py-5 mt-5">
+    <div class="container">
+
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h6 class="text-primary fw-bold text-uppercase tracking-widest mb-2">Collection</h6>
+            <h1 class="display-3 fw-bold mb-3">Culture</h1>
+            <p class="lead text-muted mx-auto" style="max-width: 600px;">
+                Exploring the human soul through the play of light, shadow, and silent emotions.
+            </p>
+        </div>
+
+        <div class="masonry-grid">
+            @for (photo of culturePhotos; track photo.id) {
+            <div class="masonry-item">
+                <div class="portfolio-card shadow-sm">
+                    <img [src]="photo.url" [alt]="photo.title" class="img-fluid"
+                        style="aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover;">
+
+                    <div class="card-overlay">
+                        <div class="overlay-content">
+                            <span class="badge bg-primary mb-2">{{photo.category}}</span>
+                            <h5 class="fw-bold mb-0">{{photo.title}}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+
+    </div>
+</div>

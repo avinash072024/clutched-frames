@@ -1,0 +1,270 @@
+// .modern-header {
+//     transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+//     padding: 1.5rem 0;
+//     background-color: transparent;
+
+//     // SCROLLED STATE: Background color and Glass effect
+//     &.navbar-scrolled {
+//         padding: 0.8rem 0;
+//         background-color: rgba(var(--bs-body-bg-rgb), 0.8) !important;
+//         backdrop-filter: blur(12px) saturate(180%);
+//         border-bottom: 1px solid rgba(var(--bs-body-color-rgb), 0.1);
+//         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+//     }
+
+//     .navbar-brand {
+//         font-size: 1.5rem;
+//         letter-spacing: -1px;
+//         transition: transform 0.3s ease;
+
+//         &:hover {
+//             transform: scale(1.05);
+//         }
+//     }
+
+//     .nav-link {
+//         font-weight: 500;
+//         transition: color 0.3s ease;
+
+//         &:hover {
+//             color: var(--bs-primary);
+//         }
+//     }
+
+//     // HOVER DROPDOWN LOGIC (Desktop only)
+//     @media (min-width: 992px) {
+//         .hover-trigger:hover {
+//             >.dropdown-menu {
+//                 display: block;
+//                 opacity: 1;
+//                 visibility: visible;
+//                 transform: translateY(0);
+//             }
+//         }
+
+//         .dropdown-menu {
+//             display: block;
+//             opacity: 0;
+//             visibility: hidden;
+//             transform: translateY(10px);
+//             transition: all 0.3s ease-in-out;
+//             margin-top: 0; // Eliminates the gap that breaks hover
+//             border-radius: 12px;
+//             padding: 1rem;
+//         }
+//     }
+
+//     // THEME TOGGLE BUTTON
+//     .btn-theme {
+//         width: 40px;
+//         height: 40px;
+//         border-radius: 50%;
+//         border: 1px solid rgba(var(--bs-body-color-rgb), 0.1);
+//         background: rgba(var(--bs-body-color-rgb), 0.05);
+//         display: flex;
+//         align-items: center;
+//         justify-content: center;
+//         transition: 0.3s;
+
+//         &:hover {
+//             background: var(--bs-primary);
+//             color: white;
+//             transform: rotate(15deg);
+//         }
+//     }
+// }
+
+// // Dropdown item hover slide effect
+// .dropdown-item {
+//     border-radius: 8px;
+//     padding: 0.6rem 1rem;
+//     transition: 0.2s;
+
+//     &:hover {
+//         background-color: rgba(var(--bs-primary-rgb), 0.1);
+//         color: var(--bs-primary);
+//         transform: translateX(5px);
+//     }
+// }
+
+
+
+.modern-nav {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 1.8rem 0;
+    background: transparent;
+
+    &.scrolled {
+        padding: 1rem 0;
+        background: rgba(var(--bs-body-bg-rgb), 0.7) !important;
+        backdrop-filter: blur(20px) saturate(160%);
+        border-bottom: 1px solid rgba(var(--bs-body-color-rgb), 0.1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand {
+        font-size: 1.6rem;
+        letter-spacing: -1px;
+        transition: transform 0.3s ease;
+
+        &:hover {
+            transform: scale(1.05);
+        }
+    }
+}
+
+/* --- Responsive Navigation Logic --- */
+.nav-container {
+    @media (max-width: 991.98px) {
+        position: fixed;
+        top: 0;
+        right: -100%; // Hidden by default
+        width: 280px;
+        height: 100vh;
+        background: rgba(var(--bs-body-bg-rgb), 0.95);
+        backdrop-filter: blur(20px);
+        padding: 100px 30px;
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+
+        &.mobile-open {
+            right: 0;
+        }
+
+        .navbar-nav {
+            align-items: flex-start !important;
+
+            .nav-link {
+                font-size: 1.4rem;
+                padding: 1rem 0;
+            }
+        }
+    }
+}
+
+/* --- Hamburger Animation --- */
+.navbar-toggler {
+    border: none;
+    padding: 10px;
+    z-index: 1001;
+    position: relative;
+
+    .hamburger-line {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--bs-body-color);
+        margin: 5px 0;
+        transition: 0.3s;
+    }
+
+    &.open {
+        .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-line:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+    }
+}
+
+/* --- Desktop Dropdown Hover --- */
+@media (min-width: 992px) {
+    .custom-dropdown:hover>.dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown-menu {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition: 0.3s ease-in-out;
+        border-radius: 15px;
+        padding: 1rem;
+        margin-top: 0;
+    }
+}
+
+/* --- Theme Button --- */
+.theme-btn {
+    background: rgba(var(--bs-primary-rgb), 0.1);
+    color: var(--bs-primary);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+
+    &:hover {
+        transform: scale(1.1) rotate(10deg);
+    }
+}
+
+.nav-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 999;
+}
+
+
+/* Desktop Behavior (Hover) */
+@media (min-width: 992px) {
+    .custom-dropdown:hover>.dropdown-menu {
+        display: block !important;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Behavior (Click) */
+@media (max-width: 991.98px) {
+    .dropdown-menu {
+        display: none; // Hidden by default
+        background: rgba(var(--bs-body-color-rgb), 0.05);
+        border-radius: 12px;
+        margin-top: 10px;
+        padding-left: 15px;
+        width: 100%;
+
+        &.show {
+            display: block; // Show when signal is true
+            animation: fadeIn 0.3s ease;
+        }
+    }
+
+    .bi-chevron-down {
+        transition: transform 0.3s ease;
+        cursor: pointer;
+    }
+
+    .mobile-expanded .bi-chevron-down {
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
